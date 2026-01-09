@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EcoReward — Community Signup & Dashboard Prototype</title>
+  <style>
+    /* ---------- Root / Theme ---------- */
+    :root{
+      --bg: #f7faf5;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #2f855a; /* green */
+      --accent-2: #68d391;
+      --glass: rgba(47,133,90,0.08);
+      --shadow: 0 8px 20px rgba(16,24,40,0.06);
+      --radius: 12px;
+      --maxw: 1100px;
+      --gap: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    /* ---------- Reset ---------- */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg,var(--bg) 0%, #eef6ee 100%);
+      color: #0f172a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px 18px;
+      display:flex;justify-content:center;
+    }
+
+    /* ---------- Frame ---------- */
+    .frame{
+      width:100%;max-width:var(--maxw);
+      display:grid;grid-template-columns:420px 1fr;gap:var(--gap);
+      align-items:start;
+    }
+
+    /* ---------- Left: Signup Card ---------- */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+
+    .signup-top{
+      display:flex;gap:14px;align-items:center;margin-bottom:12px
+    }
+    .logo-blob{
+      width:64px;height:64px;border-radius:12px;background:var(--glass);display:flex;align-items:center;justify-content:center
+    }
+    .logo-blob svg{width:36px;height:36px;opacity:0.9}
+    h1{font-size:18px;margin:0}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .segmented{
+      display:flex;border-radius:10px;background:#f1f5f9;padding:6px;margin:14px 0;gap:6px
+    }
+    .seg-btn{flex:1;padding:8px 10px;border-radius:8px;text-align:center;font-weight:600;cursor:pointer;color:var(--muted)}
+    .seg-btn.active{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:white}
+
+    form .row{display:flex;gap:10px}
+    .field{margin-bottom:10px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input[type=text], input[type=email], input[type=number], textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6eef0;background:#fbfbfb
+    }
+    input[type=file]{padding:6px}
+    .small{font-size:12px;color:var(--muted)}
+
+    .actions{display:flex;gap:10px;margin-top:10px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn.primary{background:var(--accent);color:white}
+    .btn.ghost{background:transparent;border:1px solid #e6eef0;color:var(--muted)}
+
+    /* ---------- Right: Dashboard ---------- */
+    .dashboard{
+      display:flex;flex-direction:column;gap:var(--gap)
+    }
+
+    .topbar{display:flex;justify-content:space-between;align-items:center}
+    .community-title{display:flex;gap:12px;align-items:center}
+    .avatar{width:56px;height:56px;border-radius:10px;background:var(--glass);display:flex;align-items:center;justify-content:center}
+    .meta small{display:block;color:var(--muted);font-size:12px}
+    .points-bubble{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 14px;border-radius:12px;font-weight:700}
+
+    /* grid of cards */
+    .grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:14px
+    }
+    .stat-card{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .stat-card h3{margin:0;font-size:14px}
+    .stat-card p{margin:8px 0 0;color:var(--muted);font-size:13px}
+
+    .banner{background:linear-gradient(90deg,#fffbe6,#ecffef);border-radius:12px;padding:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(47,133,90,0.06)}
+    .banner .info{max-width:70%}
+    .banner .cta{display:flex;gap:8px}
+
+    .list{
+      display:grid;grid-template-columns:1fr 320px;gap:14px
+    }
+    .challenges{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .challenge-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #eef2e8}
+    .challenge-item:last-child{border-bottom:0}
+    .leaderboard{background:var(--card);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+    .lb-item{display:flex;justify-content:space-between;padding:8px 0}
+
+    .impact-log{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);font-size:13px}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width:980px){
+      .frame{grid-template-columns:1fr;}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .list{display:block}
+    }
+    @media (max-width:520px){
+      .grid{grid-template-columns:1fr}
+      .topbar{flex-direction:column;align-items:flex-start;gap:10px}
+      .segmented{flex-wrap:wrap}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{padding:6px 10px;border-radius:999px;background:#f1f5f9;font-weight:700}
+
+    /* focus states */
+    input:focus, textarea:focus{outline:2px solid rgba(47,133,90,0.12);border-color:rgba(47,133,90,0.18)}
+
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <!-- LEFT: Signup -->
+    <aside class="card" id="signupCard">
+      <div class="signup-top">
+        <div class="logo-blob" aria-hidden>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2c2.5 0 4.5 2 4.5 4.5 0 3.2-4.5 6.5-4.5 6.5S7.5 9.7 7.5 6.5C7.5 4 9.5 2 12 2z" fill="currentColor"/></svg>
+        </div>
+        <div>
+          <h1>Sign up as a Community</h1>
+          <p class="lead">Register your school, club or village to start earning eco points together.</p>
+        </div>
+      </div>
+
+      <div class="segmented" role="tablist" aria-label="Community type">
+        <div class="seg-btn active" data-type="school">🏫 School</div>
+        <div class="seg-btn" data-type="club">🤝 Club</div>
+        <div class="seg-btn" data-type="village">🏘️ Village</div>
+      </div>
+
+      <form id="communityForm" aria-label="Community signup form">
+        <div class="field">
+          <label for="cname">Community Name</label>
+          <input id="cname" type="text" placeholder="e.g., GreenRoots Primary" required />
+        </div>
+
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="contact@greenroots.org" required />
+          </div>
+          <div class="field" style="width:120px">
+            <label for="members">Members</label>
+            <input id="members" type="number" min="1" placeholder="42" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contact">Contact Person + Phone</label>
+          <input id="contact" type="text" placeholder="Jane Doe, +254 700 000 000" required />
+        </div>
+
+        <div class="field">
+          <label for="location">Location (County / Town)</label>
+          <input id="location" type="text" placeholder="Nakuru County, Nakuru" required />
+        </div>
+
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="logo">Upload Logo (optional)</label>
+            <input id="logo" type="file" accept="image/*" />
+          </div>
+          <div class="field" style="width:120px">
+            <label>&nbsp;</label>
+            <div class="pill">Preview</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="desc">Short Description</label>
+          <textarea id="desc" rows="3" placeholder="A short sentence about your community..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="button" id="signupBtn">Create Community</button>
+          <button class="btn ghost" type="button" id="previewBtn">Preview Dashboard</button>
+        </div>
+
+        <p class="small muted" style="margin-top:10px">By registering you agree to the platform terms. Your community will be able to verify actions and earn points.</p>
+      </form>
+    </aside>
+
+    <!-- RIGHT: Dashboard -->
+    <main class="dashboard" id="dashboard" aria-hidden="true">
+
+      <section class="card topbar">
+        <div class="community-title">
+          <div class="avatar" id="dashLogo" aria-hidden>
+            <svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2c2.5 0 4.5 2 4.5 4.5 0 3.2-4.5 6.5-4.5 6.5S7.5 9.7 7.5 6.5C7.5 4 9.5 2 12 2z" fill="#2f855a"/></svg>
+          </div>
+          <div class="meta">
+            <strong id="dashName">GreenRoots School</strong>
+            <small id="dashLocation">Nakuru County</small>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="pill" id="dashLevel">Green Grower</div>
+          <div class="points-bubble" id="dashPoints">4,580 pts</div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <div class="stat-card">
+          <h3>Total Points</h3>
+          <p id="statPoints" style="font-size:20px;margin-top:8px;font-weight:800">4,580</p>
+        </div>
+        <div class="stat-card">
+          <h3>Completed Challenges</h3>
+          <p id="statCompleted">12</p>
+        </div>
+        <div class="stat-card">
+          <h3>Members</h3>
+          <p id="statMembers">42</p>
+        </div>
+      </section>
+
+      <section class="banner">
+        <div class="info">
+          <strong>October Mission: Clean Water Heroes</strong>
+          <p class="muted" style="margin:6px 0 0">Restore or protect one local water source. Deadline: 31 Oct — Reward: 800 pts</p>
+        </div>
+        <div class="cta">
+          <button class="btn primary" id="joinMonthly">Join</button>
+          <button class="btn ghost" id="uploadProgress">Upload</button>
+        </div>
+      </section>
+
+      <section class="list">
+        <div class="challenges">
+          <h3 style="margin-top:0">Active Challenges</h3>
+          <div class="challenge-item">
+            <div>
+              <strong>Tree Guardians</strong>
+              <div class="muted" style="font-size:13px">Plant 50 trees & maintain for 3 months</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill">600 pts</div>
+              <div class="muted" style="font-size:13px;margin-top:6px">Progress: 70%</div>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div>
+              <strong>Zero Waste Week</strong>
+              <div class="muted" style="font-size:13px">Community cleanup and recycling drive</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill">400 pts</div>
+              <div class="muted" style="font-size:13px;margin-top:6px">Completed</div>
+            </div>
+          </div>
+
+          <div class="challenge-item">
+            <div>
+              <strong>Water Conservation Drive</strong>
+              <div class="muted" style="font-size:13px">Install rainwater harvesting</div>
+            </div>
+            <div style="text-align:right">
+              <div class="pill">800 pts</div>
+              <div class="muted" style="font-size:13px;margin-top:6px">Pending</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="leaderboard">
+          <h3 style="margin-top:0">Leaderboard (local)</h3>
+          <div class="lb-item"><div>1. EcoPamoja Club</div><div class="muted">9,400</div></div>
+          <div class="lb-item"><div>2. GreenRoots School</div><div class="muted">4,580</div></div>
+          <div class="lb-item"><div>3. MajiSafii Village</div><div class="muted">4,120</div></div>
+          <div style="margin-top:12px;text-align:center"><button class="btn ghost">View full leaderboard</button></div>
+        </aside>
+      </section>
+
+      <section class="impact-log">
+        <strong>Recent Activity</strong>
+        <ul style="margin:8px 0 0;padding-left:18px">
+          <li>✅ 50 Trees Planted near River Sosiani (Verified Oct 5, 2025)</li>
+          <li>✅ Hosted Waste Sorting Workshop (Earned 200 pts)</li>
+          <li>🕒 Upcoming: Solar Cookstove Build (Scheduled Oct 10, 2025)</li>
+        </ul>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* Simple UI interactions for prototype: segmented control, signup -> dashboard, preview */
+    const segBtns = document.querySelectorAll('.seg-btn');
+    const signupBtn = document.getElementById('signupBtn');
+    const previewBtn = document.getElementById('previewBtn');
+    const dashboard = document.getElementById('dashboard');
+    const signupCard = document.getElementById('signupCard');
+
+    segBtns.forEach(btn => btn.addEventListener('click', ()=>{
+      segBtns.forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+    }))
+
+    function readForm(){
+      return {
+        type: document.querySelector('.seg-btn.active').dataset.type,
+        name: document.getElementById('cname').value || 'GreenRoots School',
+        email: document.getElementById('email').value || 'contact@greenroots.org',
+        members: document.getElementById('members').value || 42,
+        contact: document.getElementById('contact').value || 'Jane Doe',
+        location: document.getElementById('location').value || 'Nakuru County',
+        desc: document.getElementById('desc').value || ''
+      }
+    }
+
+    function populateDashboard(data){
+      document.getElementById('dashName').textContent = data.name;
+      document.getElementById('dashLocation').textContent = data.location;
+      document.getElementById('statMembers').textContent = data.members;
+      // fake computed points
+      const pts = Math.max(1200, parseInt(data.members,10)*80);
+      document.getElementById('statPoints').textContent = pts.toLocaleString();
+      document.getElementById('dashPoints').textContent = pts.toLocaleString() + ' pts';
+      document.getElementById('dashLevel').textContent = pts>5000? 'Planet Guardian' : pts>1000? 'Green Grower' : 'Eco Starter';
+    }
+
+    signupBtn.addEventListener('click', ()=>{
+      // lightweight validation
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){
+        alert('Please provide at least community name and email.');
+        return;
+      }
+      const data = readForm();
+      populateDashboard(data);
+      dashboard.removeAttribute('aria-hidden');
+      // scroll dashboard into view on small screens
+      signupCard.style.display = 'none';
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    previewBtn.addEventListener('click', ()=>{
+      const data = readForm();
+      populateDashboard(data);
+      dashboard.removeAttribute('aria-hidden');
+      // keep signup visible for edits
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+
+    // quick keyboard accessibility: Enter on form triggers create
+    document.getElementById('communityForm').addEventListener('submit', (e)=>{
+      e.preventDefault();signupBtn.click();
+    })
+
+  </script>
+</body>
+</html>

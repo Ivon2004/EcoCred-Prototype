@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoReward Portal</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f4f8f5;
+    color: #333;
+  }
+
+  /* Shared layout */
+  .page {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .active {
+    display: block;
+  }
+  h1 {
+    color: #2e7d32;
+  }
+  button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #1b5e20;
+  }
+  input, select {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+    margin: 8px auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+  .link {
+    color: #2e7d32;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 15px;
+  }
+  .logo {
+    font-size: 40px;
+    color: #2e7d32;
+    margin-bottom: 15px;
+  }
+  .home-card {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 400px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 🌍 Welcome Page -->
+<div id="welcome" class="page active">
+  <div class="logo">🌿</div>
+  <h1>Welcome to EcoReward</h1>
+  <p>Rewarding your eco-friendly actions and building sustainable communities 🌎</p>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('signupChoice')">Sign Up</button>
+</div>
+
+<!-- 🔑 Login Page -->
+<div id="login" class="page">
+  <h1>Login</h1>
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="showPage('home')">Login</button>
+  <p>Don't have an account? <span class="link" onclick="showPage('signupChoice')">Sign up</span></p>
+  <p><span class="link" onclick="showPage('welcome')">Back</span></p>
+</div>
+
+<!-- 🧭 Signup Choice -->
+<div id="signupChoice" class="page">
+  <h1>Choose Account Type</h1>
+  <button onclick="showPage('individualSignup')">👤 Individual</button>
+  <button onclick="showPage('communitySignup')">🏘️ Community</button>
+  <p><span class="link" onclick="showPage('login')">Back to Login</span></p>
+</div>
+
+<!-- 👤 Individual Signup -->
+<div id="individualSignup" class="page">
+  <h1>Sign Up as Individual</h1>
+  <input type="text" placeholder="Full Name">
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <input type="text" placeholder="Location (optional)">
+  <button onclick="showPage('home')">Create Account</button>
+  <p><span class="link" onclick="showPage('signupChoice')">Back</span></p>
+</div>
+
+<!-- 🏘️ Community Signup -->
+<div id="communitySignup" class="page">
+  <h1>Sign Up as Community</h1>
+  <input type="text" placeholder="Community Name">
+  <select>
+    <option disabled selected>Select Type</option>
+    <option>School</option>
+    <option>Club</option>
+    <option>Village</option>
+  </select>
+  <input type="text" placeholder="Contact Person">
+  <input type="email" placeholder="Email">
+  <input type="text" placeholder="Location">
+  <input type="file" accept="image/*">
+  <button onclick="showPage('home')">Create Account</button>
+  <p><span class="link" onclick="showPage('signupChoice')">Back</span></p>
+</div>
+
+<!-- 🏡 Home Page -->
+<div id="home" class="page">
+  <h1>EcoReward Dashboard 🌱</h1>
+  <div class="home-card">
+    <h3>Welcome back!</h3>
+    <p>Earn points by logging eco-actions, learning, or joining challenges.</p>
+  </div>
+  <div class="home-card">
+    <h3>Menu</h3>
+    <p>🌿 <span class="link">Challenges</span> | 🎓 <span class="link">Education Hub</span> | 🏆 <span class="link">Leaderboard</span></p>
+  </div>
+  <button onclick="showPage('welcome')">Logout</button>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoReward Portal</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f4f8f5;
+    color: #333;
+  }
+
+  /* Shared layout */
+  .page {
+    display: none;
+    text-align: center;
+    padding: 60px 20px;
+  }
+  .active {
+    display: block;
+  }
+  h1 {
+    color: #2e7d32;
+  }
+  button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+  }
+  button:hover {
+    background: #1b5e20;
+  }
+  input, select {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px;
+    margin: 8px auto;
+    display: block;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+  }
+  .link {
+    color: #2e7d32;
+    cursor: pointer;
+    text-decoration: underline;
+    font-size: 15px;
+  }
+  .logo {
+    font-size: 40px;
+    color: #2e7d32;
+    margin-bottom: 15px;
+  }
+  .home-card {
+    background: white;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    max-width: 400px;
+  }
+</style>
+</head>
+<body>
+
+<!-- 🌍 Welcome Page -->
+<div id="welcome" class="page active">
+  <div class="logo">🌿</div>
+  <h1>Welcome to EcoReward</h1>
+  <p>Rewarding your eco-friendly actions and building sustainable communities 🌎</p>
+  <button onclick="showPage('login')">Login</button>
+  <button onclick="showPage('signupChoice')">Sign Up</button>
+</div>
+
+<!-- 🔑 Login Page -->
+<div id="login" class="page">
+  <h1>Login</h1>
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <button onclick="showPage('home')">Login</button>
+  <p>Don't have an account? <span class="link" onclick="showPage('signupChoice')">Sign up</span></p>
+  <p><span class="link" onclick="showPage('welcome')">Back</span></p>
+</div>
+
+<!-- 🧭 Signup Choice -->
+<div id="signupChoice" class="page">
+  <h1>Choose Account Type</h1>
+  <button onclick="showPage('individualSignup')">👤 Individual</button>
+  <button onclick="showPage('communitySignup')">🏘️ Community</button>
+  <p><span class="link" onclick="showPage('login')">Back to Login</span></p>
+</div>
+
+<!-- 👤 Individual Signup -->
+<div id="individualSignup" class="page">
+  <h1>Sign Up as Individual</h1>
+  <input type="text" placeholder="Full Name">
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <input type="text" placeholder="Location (optional)">
+  <button onclick="showPage('home')">Create Account</button>
+  <p><span class="link" onclick="showPage('signupChoice')">Back</span></p>
+</div>
+
+<!-- 🏘️ Community Signup -->
+<div id="communitySignup" class="page">
+  <h1>Sign Up as Community</h1>
+  <input type="text" placeholder="Community Name">
+  <select>
+    <option disabled selected>Select Type</option>
+    <option>School</option>
+    <option>Club</option>
+    <option>Village</option>
+  </select>
+  <input type="text" placeholder="Contact Person">
+  <input type="email" placeholder="Email">
+  <input type="text" placeholder="Location">
+  <input type="file" accept="image/*">
+  <button onclick="showPage('home')">Create Account</button>
+  <p><span class="link" onclick="showPage('signupChoice')">Back</span></p>
+</div>
+
+<!-- 🏡 Home Page -->
+<div id="home" class="page">
+  <h1>EcoReward Dashboard 🌱</h1>
+  <div class="home-card">
+    <h3>Welcome back!</h3>
+    <p>Earn points by logging eco-actions, learning, or joining challenges.</p>
+  </div>
+  <div class="home-card">
+    <h3>Menu</h3>
+    <p>🌿 <span class="link">Challenges</span> | 🎓 <span class="link">Education Hub</span> | 🏆 <span class="link">Leaderboard</span></p>
+  </div>
+  <button onclick="showPage('welcome')">Logout</button>
+</div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
+  }
+</script>
+
+</body>
+</html>

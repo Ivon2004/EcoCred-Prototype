@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eco Education Hub</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f8f5;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #2e7d32;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  #eduSearch {
+    width: 90%;
+    display: block;
+    margin: 20px auto;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #aaa;
+    border-radius: 8px;
+  }
+  .tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tab-buttons button {
+    background: #c8e6c9;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: 0.3s;
+  }
+  .tab-buttons button.active {
+    background: #2e7d32;
+    color: #fff;
+  }
+  .tab-content {
+    display: none;
+    padding: 20px;
+  }
+  .tab-content.active {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+  }
+  .edu-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+  }
+  .edu-card:hover {
+    transform: scale(1.02);
+  }
+  .edu-card h3 {
+    color: #2e7d32;
+  }
+  #noResults {
+    text-align: center;
+    color: #777;
+    margin-top: 10px;
+    display: none;
+  }
+  .quiz-question {
+    margin-bottom: 10px;
+  }
+  .quiz-option {
+    display: block;
+    margin: 5px 0;
+  }
+  .points {
+    font-weight: bold;
+    color: #388e3c;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Eco Education Hub 🌿</h1>
+  <p>Learn how to plant, recycle, and live sustainably</p>
+</header>
+
+<input type="text" id="eduSearch" placeholder="Search for trees, plastics, or lessons...">
+
+<div class="tab-buttons">
+  <button class="active" data-tab="trees">🌳 Trees</button>
+  <button data-tab="recycling">♻ Recycling</button>
+  <button data-tab="lessons">🎓 Lessons</button>
+  <button data-tab="quiz">🧠 Quiz</button>
+</div>
+
+<p id="noResults">No results found 🌿</p>
+
+<!-- Tree Section -->
+<div id="trees" class="tab-content active">
+  <div class="edu-card"><h3>Mango Tree 🥭</h3><p>Fruit tree, provides shade and supports pollinators.</p></div>
+  <div class="edu-card"><h3>Neem Tree 🌿</h3><p>Medicinal uses, drought tolerant, good for dry zones.</p></div>
+  <div class="edu-card"><h3>Grevillea 🌲</h3><p>Good for timber, avoid planting near crops.</p></div>
+</div>
+
+<!-- Recycling Section -->
+<div id="recycling" class="tab-content">
+  <div class="edu-card"><h3>PET Plastic Bottles ♻</h3><p>Recycle into fibers or fabric; 80% recyclable.</p></div>
+  <div class="edu-card"><h3>HDPE Containers 🧴</h3><p>Used in milk jugs; 95% recyclable.</p></div>
+  <div class="edu-card"><h3>LDPE Bags 🛍</h3><p>Harder to recycle, reuse where possible.</p></div>
+</div>
+
+<!-- Lessons Section -->
+<div id="lessons" class="tab-content">
+  <div class="edu-card"><h3>Tree Planting Basics 🌱</h3><p>Learn how to plant trees effectively.</p><p class="points">Earn: 75 pts</p></div>
+  <div class="edu-card"><h3>Introduction to Recycling ♻</h3><p>Understand plastic codes and sorting.</p><p class="points">Earn: 50 pts</p></div>
+  <div class="edu-card"><h3>Community Waste Management 🏘</h3><p>Learn how communities can manage waste collectively.</p><p class="points">Earn: 100 pts</p></div>
+</div>
+
+<!-- Quiz Section -->
+<div id="quiz" class="tab-content">
+  <div class="edu-card">
+    <h3>Quick Eco Quiz 🧠</h3>
+    <div class="quiz-question">
+      <p>1. Which material is most recyclable?</p>
+      <label><input type="radio" name="q1" class="quiz-option" value="wrong"> Styrofoam</label>
+      <label><input type="radio" name="q1" class="quiz-option" value="correct"> PET Plastic</label>
+    </div>
+    <div class="quiz-question">
+      <p>2. Which tree provides shade and fruit?</p>
+      <label><input type="radio" name="q2" class="quiz-option" value="wrong"> Grevillea</label>
+      <label><input type="radio" name="q2" class="quiz-option" value="correct"> Mango Tree</label>
+    </div>
+    <button id="submitQuiz">Submit Quiz</button>
+    <p id="quizResult"></p>
+  </div>
+</div>
+
+<script>
+  // Tab switching
+  const buttons = document.querySelectorAll('.tab-buttons button');
+  const contents = document.querySelectorAll('.tab-content');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => b.classList.remove('active'));
+      contents.forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Live Search
+  const searchInput = document.getElementById('eduSearch');
+  searchInput.addEventListener('input', function() {
+    const query = this.value.toLowerCase();
+    const cards = document.querySelectorAll('.edu-card');
+    let hasResults = false;
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      if (text.includes(query)) {
+        card.style.display = 'block';
+        hasResults = true;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    document.getElementById('noResults').style.display = hasResults ? 'none' : 'block';
+  });
+
+  // Quiz logic
+  document.getElementById('submitQuiz').addEventListener('click', function() {
+    let score = 0;
+    const answers = document.querySelectorAll('.quiz-option:checked');
+    answers.forEach(a => { if (a.value === 'correct') score++; });
+    document.getElementById('quizResult').textContent = `You scored ${score * 50} points 🌟`;
+  });
+</script>
+</body>
+</html>

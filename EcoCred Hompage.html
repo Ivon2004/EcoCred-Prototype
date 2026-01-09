@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EcoCred</title>
+  <link rel="stylesheet" href="style.css" />
+   <link rel="stylesheet" href="signup.html" />
+  <link rel="stylesheet" href="https.//cdnjs"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+   
+
+</head>
+<body>
+ 
+
+   
+    <div class="logo">
+      <img src="EcoCred logo.png" alt="EcoCred Logo">
+    EcoCred</div>
+    
+    <nav>
+      
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#" class="btn-signup"></a><link rel="stylesheet" href="signup.html" /></li>
+        
+      </ul>
+
+
+    </nav>  
+  </header>
+  <section class="main-container">
+  <div class="hero">
+    <h1>Track. Act. Earn. Heal the Planet.</h1>
+    <p>EcoCred turns climate action into a game.</p>
+    <p>Earn points Unlock rewards and be part of green revolution.</p>
+    <p> Turn your eco-friendly actions into impact and rewards.</p>
+    <a href="#join" class="btn">Get Started</a>
+  </div>
+  <div class="trending-events">
+  <h4>Trending Eco events</h4>
+  <div class="gallery-slider">
+    <img class="slide" src="Workshop.jpg" alt="Workshop 1">
+    
+  </div>
+  <div class="gallery-nav">
+    <button onclick="changeSlide(-1)">Previous</button>
+    <button onclick="changeSlide(1)">Next</button>
+  </div>
+</div>
+  
+  <div class="content-right">
+    <section id="about">
+      <h2>About EcoCred</h2>
+      <p>EcoCred is a digital platform that helps you record climate actions, earn points, and stay committed to sustainability.</p>
+    </section>
+
+    <section id="features">
+      <h2>Key Features</h2>
+      <ul>
+        <li>♻ Log your eco-actions</li>
+        <li>🏆 Earn rewards & badges</li>
+        <li>📈 Compete on the leaderboard</li>
+        <li>🌱 Track trees you plant</li>
+        <li>🚫 Plastic-Free Challenge</li>
+ </ul>
+    </section>
+  </div>
+</section>
+<section id="challenges">
+  <h2>Current Challenges</h2>
+  <div class="challenge-list">
+    <span>🌿 Plastic-Free Week</span>
+    <span>🌱 Tree Planting Marathon</span>
+    <span>🚶 Walk to-Work Day</span>
+  </div>
+  <div class="btn-wrapper">
+    <a href="#" class="btn">Join Challenge</a>
+  </div>
+
+  
+</section>
+
+
+
+
+<section id="how-it-works">
+  <h2>How It Works</h2>
+  <div class="steps">
+    <div class="step"><h3>🌿 Take an eco-action</h3><p>- Snap a proof actions of actions like planting a tree or recycling plastic.</p></div>
+    <div class="step"><h3>📲 Log it on the app</h3><p>- Get Rewarded for a verified activity you do. </p></div>
+    <div class="step"><h3>🎁 Earn points and rewards</h3><p>- Climb leaderboards unlock achievements and inspire others.</p></div>
+  </div>
+</section>
+  
+  
+  <section id="join-the-movement">
+    <h2>Join the Movement</h2>
+    <div class="join-info">
+      <p>Ready to make a difference? Join EcoCred today and start earning rewards for your eco-friendly actions.</p>
+    <a href="#" class="btn">Sign Up Now</a></div>
+  </section>
+
+
+  
+<section id="footer">
+
+
+   <div class="footer"><p>&copy; 2025 EcoCred. All rights reserved.</p>
+    <div class="social-links">
+     <a href="#"><i class="fab fa-github"></i> GitHub</a>
+     <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+     <a href="#"><i class="fab fa-whatsapp"></i> Whatsapp</a>
+   </div>
+</div>
+
+<button id="scrollTop">⬆ Top</button>
+
+<script>
+  // Smooth scroll for navigation links
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', function(e) {
+      const href = this.getAttribute('href');
+      if (href.startsWith('#')) {
+        e.preventDefault();
+        const target = document.querySelector(href);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+  });
+
+  // Simple image slider for trending events
+  let currentIndex = 0;
+  const slides = document.querySelectorAll('.gallery-slider img');
+  function showSlide(index) {
+    slides.forEach((img, i) => {
+      img.style.display = i === index ? 'block' : 'none';
+    });
+  }
+  if (slides.length > 0) showSlide(currentIndex);
+
+  document.querySelector('.gallery-nav button:nth-child(1)').addEventListener('click', function() {
+    currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+    showSlide(currentIndex);
+  });
+  document.querySelector('.gallery-nav button:nth-child(2)').addEventListener('click', function() {
+    currentIndex = (currentIndex + 1) % slides.length;
+    showSlide(currentIndex);
+  });
+
+  // Scroll to top button
+  document.getElementById('scrollTop').addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Sign Up button alert
+  document.querySelectorAll('.btn-signup, .join-info .btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      alert('Sign up functionality coming soon!');
+    });
+  });
+</script>
+</body>
+</html>
+
+
